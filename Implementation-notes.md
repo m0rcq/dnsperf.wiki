@@ -8,12 +8,13 @@
 - using parse_uri() implementation from nghttp2; can implement similar but out-of-scope for this project - **TBD** -> course of action
 (https://github.com/m0rcq/dnsperf/blob/feature/doh-debug/src/net_doh.c#L119)
 - the dns query wire format is encoded to base64 using OpenSSL's EVP existing functionality (we use OpenSSL as dependency already) and request submitted to server side endpoint
-- CLI: ./dnsperf -m doh -v  -O doh-uri=https://doh.dnslify.com/dns-query? -s 185.235.81.1 (we use -O doh-uri and -s), we can extract IP endpoint from URI - feedback required on preferences - **TBD**
+- CLI: ./dnsperf -m doh -v  -O doh-uri=https://doh.dnslify.com/dns-query? -s 185.235.81.1 (we use -O doh-uri and -s), we can extract IP endpoint from URI to reduce duplication - feedback required on preferences - **TBD**
 
-Experimental branch with debug available here: https://github.com/m0rcq/dnsperf/tree/feature/doh-debug
+Experimental branch with full debug available here: https://github.com/m0rcq/dnsperf/tree/feature/doh-debug
 
-- it's functional http2 exchange within dnsperf performing query/response cycle
-- there's small issue to chase on "found an invalid character in header value"
+- it's functional DoH exchange within dnsperf performing query/response cycle
+- there's small issue to chase on "found an invalid character in header value" as per below
+- this will be merged with debug stripped to feature/doh branch once I have validated and verified operations
 
 Pending:
 
@@ -26,7 +27,7 @@ Verification and test cases:
 - race conditions
 - TLS renegotiations affecting operations
 - performance under load
-- memory leaks
+- memory profiling
 - performance profiling
 
 [TBC]
