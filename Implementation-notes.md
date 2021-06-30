@@ -13,7 +13,7 @@
 Experimental branch with full debug available here: https://github.com/m0rcq/dnsperf/tree/feature/doh-debug
 
 - it's functional DoH exchange within dnsperf performing query/response cycle
-- there's small issue to chase on "found an invalid character in header value" as per below
+- there's small issue to chase on "found an invalid character in header value" as per below (**FIXED**)
 - this will be merged with debug stripped to feature/doh branch once I have validated and verified operations
 
 Pending:
