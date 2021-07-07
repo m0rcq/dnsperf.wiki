@@ -18,9 +18,8 @@ Experimental branch with full debug available here: https://github.com/m0rcq/dns
 
 Pending:
 
-- hand over URI/method information downstream
-- base64 decode server response on END_STREAM and push upstream
-- propagate rcode (2xx vs 4xx status codes) back upstream - **TBD** 
+- add POST support
+- propagate rcode (2xx vs 4xx status codes) back upstream - **TBD** (next phase)
 
 Verification and test cases:
 
@@ -33,52 +32,33 @@ Verification and test cases:
 [TBC]
 
 ```sh 
+DNS Performance Testing Tool
+Version 2.6.0
 
-using dnsperf:
+[Status] Command line: dnsperf -m doh -q 3 -l 10 -t 6 -O doh-uri=https://doh.dnslify.com/dns-query? -s 185.235.81.1 -d queries
+[Status] Sending queries (to 185.235.81.1:443)
+[Status] Started at: Wed Jul  7 22:51:25 2021
+[Status] Stopping after 10.000000 seconds
+[Status] Testing complete (time limit)
 
-[...]
+Statistics:
 
-content-type: application/dns-message
-header_cb - type: 1, session_id: 1
-cache-control: max-age=2514
-header_cb - type: 1, session_id: 1
-content-length: 49
-frame_recv_cb - type: 1, stream_id: 1
-data_chunk_recv_cb
-frame_recv_cb - type: 0, stream_id: 1
-DATA frame received - flags: 1
-END_STREAM - copying to recvbuf
+  Queries sent:         60
+  Queries completed:    60 (100.00%)
+  Queries lost:         0 (0.00%)
 
-dnsmsg: ��wwwexamplecom�
-                                �]��"
-close_cb - stream_id: 1
+  Response codes:       NOERROR 60 (100.00%)
+  Average packet size:  request 32, response 54
+  Run time (s):         10.008940
+  Queries per second:   5.994641
 
+  Average Latency (s):  0.081915 (min 0.073367, max 0.148474)
+  Latency StdDev (s):   0.013248
 
-```
+Connection Statistics:
 
-```sh
+  Reconnections:        58
 
-doing test with nghttp2:
-
-[...]
-
-[  0.231] recv SETTINGS frame <length=0, flags=0x01, stream_id=0>
-          ; ACK
-          (niv=0)
-[  0.231] recv (stream_id=13) :status: 200
-[  0.232] recv (stream_id=13) server: h2o/dnsdist
-[  0.232] recv (stream_id=13) date: Mon, 05 Jul 2021 17:01:29 GMT
-[  0.232] recv (stream_id=13) comment: https://doh.dnslify.com/dns-query?
-[  0.232] recv (stream_id=13) content-type: application/dns-message
-[  0.232] recv (stream_id=13) cache-control: max-age=2438
-[  0.232] recv (stream_id=13) content-length: 49
-[  0.232] recv HEADERS frame <length=103, flags=0x04, stream_id=13>
-          ; END_HEADERS
-          (padlen=0)
-          ; First response header
-��wwwexamplecom�
-                	�]��"[  0.232] recv DATA frame <length=49, flags=0x01, stream_id=13>
-          ; END_STREAM
-[  0.232] send GOAWAY frame <length=8, flags=0x00, stream_id=0>
-          (last_stream_id=0, error_code=NO_ERROR(0x00), opaque_data(0)=[])
+  Average Latency (s):  0.084695 (min 0.077302, max 0.164721)
+  Latency StdDev (s):   0.012220
 ```
