@@ -6,15 +6,15 @@
 - the TCP layer callbacks are re-provisioned to perform SSL read ops on receive and hand over to nghttp2's via nghttp2_session_mem_recv() call (https://github.com/m0rcq/dnsperf/blob/feature/doh-debug/src/net_doh.c#L796)
 - the write ops are handled within the http2 callback (http2_send) which executes SSL_write to push HTTP2 frames across
 - using parse_uri() implementation from nghttp2; can implement similar but out-of-scope for this project - **TBD** -> course of action
-(https://github.com/m0rcq/dnsperf/blob/feature/doh-debug/src/net_doh.c#L119)
+(https://github.com/m0rcq/dnsperf/blob/feature/doh-debug/src/net_doh.c#L119) (leaving it as it is)
 - the dns query wire format is encoded to base64 using OpenSSL's EVP existing functionality (we use OpenSSL as dependency already) and request submitted to server side endpoint
-- CLI: ./dnsperf -m doh -v  -O doh-uri=https://doh.dnslify.com/dns-query? -s 185.235.81.1 (we use -O doh-uri and -s), we can extract IP endpoint from URI to reduce duplication - feedback required on preferences - **TBD**
+- CLI: ./dnsperf -m doh -v  -O doh-uri=https://doh.dnslify.com/dns-query? -s 185.235.81.1 (we use -O doh-uri and -s), we can extract IP endpoint from URI to reduce duplication - feedback required on preferences - **TBD** (leaving it as it is)
 
 Experimental branch with full debug available here: https://github.com/m0rcq/dnsperf/tree/feature/doh-debug
 
 - it's functional DoH exchange within dnsperf performing query/response cycle
 - there's small issue to chase on "found an invalid character in header value" as per below (**FIXED**)
-- this will be merged with debug stripped to feature/doh branch once I have validated and verified operations
+- this will be merged with debug stripped to feature/doh branch once I have validated and verified operations (done)
 
 Pending:
 
