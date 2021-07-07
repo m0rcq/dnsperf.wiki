@@ -37,28 +37,28 @@ Version 2.6.0
 
 [Status] Command line: dnsperf -m doh -q 3 -l 10 -t 6 -O doh-uri=https://doh.dnslify.com/dns-query? -s 185.235.81.1 -d queries
 [Status] Sending queries (to 185.235.81.1:443)
-[Status] Started at: Wed Jul  7 22:51:25 2021
+[Status] Started at: Wed Jul  7 23:24:45 2021
 [Status] Stopping after 10.000000 seconds
 [Status] Testing complete (time limit)
 
 Statistics:
 
-  Queries sent:         60
-  Queries completed:    60 (100.00%)
+  Queries sent:         50
+  Queries completed:    50 (100.00%)
   Queries lost:         0 (0.00%)
 
-  Response codes:       NOERROR 60 (100.00%)
-  Average packet size:  request 32, response 54
-  Run time (s):         10.008940
-  Queries per second:   5.994641
+  Response codes:       NOERROR 38 (76.00%), NXDOMAIN 12 (24.00%)
+  Average packet size:  request 33, response 66
+  Run time (s):         10.090301
+  Queries per second:   4.955254
 
-  Average Latency (s):  0.081915 (min 0.073367, max 0.148474)
-  Latency StdDev (s):   0.013248
+  Average Latency (s):  0.101507 (min 0.084319, max 0.149378)
+  Latency StdDev (s):   0.010419
 
 Connection Statistics:
 
-  Reconnections:        58
+  Reconnections:        48
 
-  Average Latency (s):  0.084695 (min 0.077302, max 0.164721)
-  Latency StdDev (s):   0.012220
+  Average Latency (s):  0.100014 (min 0.084717, max 0.115456)
+  Latency StdDev (s):   0.003767
 ```
