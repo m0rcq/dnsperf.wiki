@@ -4,7 +4,7 @@ It will require more testing against different implementations to confirm wide s
 
 To investigate:
 
-- Google DoH
+- Google DoH - occasionally returning:
 
 ```sh
 DNS Performance Testing Tool
