@@ -2,6 +2,22 @@ Basic tests covering Cloudflare, Google, DNSlify DoH endpoints.
 
 It will require more testing against different implementations to confirm wide support of DoH implementations.
 
+To investigate:
+
+- Google DoH
+
+```sh
+DNS Performance Testing Tool
+Version 2.6.0
+
+[Status] Command line: dnsperf -m doh -q 10 -l 30 -t 5 -O doh-uri=https://dns.google/dns-query? -s dns.google -d queries
+[Status] Sending queries (to 8.8.8.8:443)
+[Status] Started at: Thu Jul  8 17:02:40 2021
+[Status] Stopping after 30.000000 seconds
+Warning: received a response with an unexpected (maybe timed out) id: 0
+Error: failed to receive packet: Success
+```
+
 Cloudflare:
 
 ```sh
